@@ -1,0 +1,117 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title translate="no">Hidden Treasure</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<script type="importmap">{"imports":{"three":"./src/three/three.module.js"}}</script>
+<style>
+*{box-sizing:border-box}body{margin:0;overflow:hidden;background:#000;font:14px system-ui,sans-serif;color:#fff;user-select:none}
+#c{display:block;width:100vw;height:100vh;height:100dvh}
+.o{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;background:rgba(25,12,3,.88);text-align:center;z-index:9;line-height:1.6;overflow:auto;padding:16px}
+.o::before,.o::after{content:"";flex:1 0 0}#start{background:#1a0d05}#start>:not(.bg){position:relative;z-index:1}.bg{position:absolute;inset:0;width:100%;height:100%}
+.o h1{font-size:64px;margin:0 0 8px;letter-spacing:3px;background:linear-gradient(#fff6c0,#f5a623 60%,#b8641a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 #4a2306) drop-shadow(0 0 18px #ff9a3c88)}
+.d{max-width:660px;font-size:16px;color:#fbeed6;background:#1a0d0577;border:1px solid #f5c66055;border-radius:14px;padding:14px 20px;backdrop-filter:blur(4px)}
+button{background:linear-gradient(#ffc24d,#e8890c);border:0;border-radius:10px;padding:12px 40px;font-size:19px;font-weight:700;cursor:pointer;margin:10px;box-shadow:0 4px 0 #8a4a05,0 6px 14px #0008}button:hover{filter:brightness(1.1)}button:disabled{opacity:.6;cursor:wait}
+select.sel{background:#2a1608cc;color:#fff;border:1px solid #f5c660;border-radius:8px;padding:6px 10px;font-size:15px}
+#ld{width:240px;height:6px;background:#fff3;border-radius:4px;overflow:hidden;margin-top:10px}#ld i{display:block;width:40%;height:100%;background:#f5c660;animation:ld 1.1s infinite ease-in-out}@keyframes ld{0%{margin-left:-40%}100%{margin-left:100%}}
+details{max-width:660px;margin-top:6px;color:#f3e3c3}summary{cursor:pointer;color:#f5c660;font-weight:700}
+.hid{display:none}#ctl2{max-width:640px}kbd{background:#fff3;padding:1px 7px;border-radius:4px}
+#dmg{position:fixed;inset:0;box-shadow:inset 0 0 120px #f00;opacity:0;pointer-events:none}
+#fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .9s;z-index:8}
+#top{position:fixed;top:12px;left:50%;transform:translateX(-50%);font-size:22px;text-shadow:0 0 4px #000;background:#0007;border-radius:20px;padding:2px 18px;border:1px solid #ffd54f66}
+#bars{position:fixed;left:200px;bottom:16px;width:260px}
+.b{display:flex;align-items:center;gap:8px;margin-top:6px}.b em{font-style:normal;font-size:18px;width:24px;text-align:center;filter:drop-shadow(0 1px 2px #000)}
+.t{position:relative;flex:1;height:16px;background:#000a;border-radius:9px;border:1px solid #fff4;overflow:hidden;box-shadow:inset 0 2px 5px #000b}
+.t i{display:block;height:100%;width:100%;border-radius:9px;transition:width .2s;box-shadow:inset 0 3px 0 #fff4}
+.t b{position:absolute;left:9px;top:0;font-size:10px;line-height:16px;letter-spacing:1px;text-shadow:0 1px 2px #000}
+#hp{background:linear-gradient(#ff8a80,#c62828)}#fd{background:linear-gradient(#ffcc80,#e65100)}#fle{background:linear-gradient(#fff59d,#f9a825)}#fu{background:linear-gradient(#90caf9,#1565c0)}
+#mm{position:fixed;left:14px;bottom:14px;border-radius:50%;border:4px solid #fed488;box-shadow:0 0 0 3px #b8712d,0 4px 14px #000a;background:#8a5a3c}
+#inv{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:5px}
+.s{width:54px;height:54px;position:relative;background:linear-gradient(#2a2118d9,#120d08d9);border:2px solid #fff3;border-radius:9px;text-align:center;transition:transform .1s}
+.s.a{border-color:#ffd54f;box-shadow:0 0 12px #ffb300aa;transform:translateY(-5px)}
+.s b{position:absolute;left:4px;top:1px;font-size:10px;opacity:.7}.s u{text-decoration:none;font-size:24px;line-height:42px;display:block}
+.s small{position:absolute;bottom:1px;left:0;right:0;font-size:8px;white-space:nowrap;overflow:hidden;opacity:.85}
+#radar{position:fixed;right:16px;bottom:90px;font-family:monospace;font-size:16px;color:#7f7;text-shadow:0 0 6px #000}
+#hint{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);font-size:18px;text-shadow:0 0 4px #000;text-align:center}
+#toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);font-size:20px;color:#ffd54f;text-shadow:0 0 4px #000;text-align:center}
+#mc{background:#000;width:min(88vh,92vw);height:min(88vh,92vw);border-radius:6px;box-shadow:0 0 30px #000}
+label{display:flex;justify-content:space-between;align-items:center;width:min(360px,92vw);margin:4px 0}input[type=range]{width:190px}
+#tmr{position:fixed;right:16px;bottom:14px;font-size:20px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:.5px;text-shadow:0 0 4px #000;background:#0007;border-radius:20px;padding:3px 16px;border:1px solid #ffd54f66;z-index:2}
+#fps{position:fixed;top:12px;left:14px;font:700 14px monospace;color:#9f9;text-shadow:0 0 4px #000;background:#0006;border-radius:8px;padding:2px 9px}
+#clock{position:fixed;top:12px;right:14px;font-size:20px;text-shadow:0 0 4px #000;background:#0007;border-radius:20px;padding:2px 16px;border:1px solid #ffd54f66}
+#sub{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);max-width:70vw;text-align:center;font-size:17px;background:rgba(0,0,0,.5);border-radius:10px;padding:6px 16px;text-shadow:0 1px 3px #000}#sub:empty{display:none}
+#hint{bottom:150px}
+button.sm{padding:6px 18px;font-size:15px;margin:0;box-shadow:0 3px 0 #8a4a05}
+#fsh{max-width:360px;font-size:12px;opacity:.85;margin:0 0 4px}
+/* ---- controles táctiles ---- */
+#tc{position:fixed;inset:0;z-index:4;display:none;pointer-events:none;touch-action:none}
+#tc>*{pointer-events:auto;touch-action:none}
+#lz{position:absolute;left:40vw;right:0;top:0;bottom:0}
+#jz{position:absolute;left:0;bottom:0;width:40vw;height:68vh}
+#jb{position:fixed;width:120px;height:120px;border-radius:50%;background:rgba(20,12,5,.28);border:2px solid #ffd54f66;pointer-events:none;opacity:.55;transition:opacity .15s}
+#jb.act{opacity:1}
+#jb i{position:absolute;left:34px;top:34px;width:52px;height:52px;border-radius:50%;background:radial-gradient(#ffe39a,#e8890c);border:2px solid #8a4a05;box-shadow:0 2px 8px #0008}
+.tb{position:fixed;width:56px;height:56px;border-radius:50%;padding:0;margin:0;font-size:24px;line-height:1;color:#fff;background:rgba(20,12,5,.55);border:2px solid #ffd54fbb;box-shadow:0 2px 8px #0007;display:grid;place-items:center;touch-action:none;-webkit-user-select:none;user-select:none}
+.tb.p,.tb.on{background:rgba(232,137,12,.85);filter:none}
+.tb.sb{width:40px;height:40px;font-size:18px}
+#tUse{right:18px;bottom:22px;width:78px;height:78px;font-size:34px}
+#tInt{right:26px;bottom:114px;width:62px;height:62px;font-size:28px}
+#tJump{right:112px;bottom:16px}
+#tRun{right:116px;bottom:84px;width:48px;height:48px;font-size:22px}
+#ts{position:fixed;right:56px;top:52px;display:flex;gap:6px}#ts .tb{position:static}
+#gear{display:none;right:10px;top:52px;z-index:6}
+body:not(.touch) #gear{opacity:.6}
+body.touch{touch-action:none;overscroll-behavior:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+body.touch #fps{display:none}
+body.touch #mm{left:8px;top:8px;bottom:auto;width:96px!important;height:96px!important;border-width:3px}
+body.touch #bars{left:112px;top:10px;bottom:auto;width:150px}
+body.touch .b{margin-top:3px;gap:5px}body.touch .b em{font-size:14px;width:18px}body.touch .t{height:13px}body.touch .t b{font-size:8px;line-height:13px}
+body.touch #top{top:8px;font-size:16px;padding:1px 12px}
+body.touch #clock{top:8px;right:10px;font-size:15px;padding:1px 10px}
+body.touch #tmr{bottom:auto;top:8px;right:118px;font-size:15px;padding:1px 10px}
+body.touch #radar{right:auto;bottom:auto;left:8px;top:112px;font-size:13px}
+body.touch #inv{bottom:6px;gap:3px;z-index:6}
+body.touch .s{width:min(38px,6.3vw);height:min(38px,6.3vw);border-radius:7px}
+body.touch .s u{font-size:min(18px,3.3vw);line-height:min(28px,4.6vw)}
+body.touch .s b{font-size:8px}body.touch .s small{font-size:6px}
+body.touch #sub{bottom:52px;font-size:12px;padding:3px 10px;max-width:44vw}
+body.touch #hint{bottom:92px;font-size:14px}
+body.touch #toast{top:48px;font-size:16px}
+body.touch #pk{font-size:13px}
+@media (max-height:520px){.o h1{font-size:34px;margin-bottom:2px}.d{font-size:13px;padding:8px 12px}button{padding:8px 26px;font-size:16px;margin:6px}button.sm{padding:5px 14px;font-size:14px;margin:0}#menu h1{font-size:26px!important}label{margin:2px 0}#mc{width:min(80vh,92vw);height:min(80vh,92vw)}}
+@media (orientation:portrait){body.touch #top{left:8px;top:112px;transform:none}body.touch #bars{width:calc(100vw - 230px)}body.touch #tmr{right:10px;top:46px}body.touch #inv{bottom:118px}body.touch #sub{bottom:170px;max-width:90vw}body.touch #hint{bottom:210px}body.touch #ts{top:84px}body.touch #gear{top:84px}}
+#pk{position:fixed;transform:translate(0,-50%);align-items:center;gap:8px;background:rgba(10,10,10,.55);border:1px solid #fff4;border-radius:10px;padding:5px 12px 5px 6px;font-size:15px;z-index:3;pointer-events:none;backdrop-filter:blur(3px)}#pk b{background:#fff;color:#111;border-radius:6px;width:24px;height:24px;display:grid;place-items:center;font-size:14px}
+</style></head><body>
+<canvas id="c"></canvas><div id="dmg"></div><div id="fade"></div><div id="clk" class="o" style="display:none;z-index:7;background:rgba(0,0,0,.4);cursor:pointer"><h1 style="font-size:30px" data-i="clk"></h1></div>
+<div id="top">🪙 <b id="tre">0/3</b></div>
+<div id="bars">
+<div class="b"><em>❤️</em><div class="t"><i id="hp"></i><b data-i="hp"></b></div></div>
+<div class="b"><em>🍖</em><div class="t"><i id="fd"></i><b data-i="fd"></b></div></div>
+<div class="b" id="flb"><em>🔦</em><div class="t"><i id="fle"></i><b data-i="fl"></b></div></div>
+<div class="b" id="fub"><em>⛽</em><div class="t"><i id="fu"></i><b data-i="fu"></b></div></div></div>
+<canvas id="mm" width="170" height="170"></canvas>
+<div id="tmr">⏱️ 00:00</div><div id="fps">-- FPS</div><div id="clock">☀️ 06:00</div><div id="sub"></div><div id="pk" style="display:none"><b>E</b><span></span></div><div id="inv"></div><div id="radar"></div><div id="hint"></div><div id="toast"></div>
+<div id="map" class="o" style="display:none"><canvas id="mc" width="900" height="900"></canvas><p style="margin:6px" data-c data-p="mleg" data-t="mlegT"></p></div>
+<div id="menu" class="o" style="display:none"><h1 data-i="set" style="font-size:36px"></h1>
+<label><span data-i="br"></span><input id="sb" type="range" min=".5" max="1.6" step=".05" value="1"></label>
+<label><span data-i="fov"></span><input id="sfov" type="range" min="50" max="110" step="1" value="70"></label>
+<label><span data-i="sens"></span><input id="ss" type="range" min=".3" max="2.5" step=".1" value="1"></label>
+<label><span data-i="vol"></span><span style="display:flex;align-items:center;gap:8px;width:190px;justify-content:flex-end"><input id="sv" type="range" min="0" max="1" step=".05" value="1" style="width:140px"><b id="svv" style="width:42px;text-align:right">100%</b></span></label>
+<label><span data-i="cm"></span><select id="scm" class="sel"><option value="auto"></option><option value="pc"></option><option value="touch"></option></select></label>
+<label><span data-i="fsl"></span><button id="sfs" class="sm"></button></label><div id="fsh" class="hid"></div>
+<div><button id="resume" data-i="res"></button><button id="bctl" data-i="ctlB"></button></div><div id="ctl2" class="hid" data-c data-p="ctl" data-t="ctlM"></div></div>
+<div id="start" class="o">
+<svg class="bg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b1b4a"/><stop offset=".5" stop-color="#d9603a"/><stop offset="1" stop-color="#ffd27a"/></linearGradient>
+<g id="pm"><path d="M0 0C8-60-4-120 10-190" stroke="#1d0e05" stroke-width="9" fill="none"/><g transform="translate(10 -190)" fill="#1d0e05"><ellipse rx="75" ry="8" transform="rotate(-20)"/><ellipse rx="75" ry="8" transform="rotate(25)"/><ellipse rx="70" ry="8" transform="rotate(-55)"/><ellipse rx="70" ry="8" transform="rotate(60)"/></g></g></defs>
+<rect width="1600" height="900" fill="url(#sk)"/><circle cx="1150" cy="520" r="130" fill="#fff1b8" opacity=".92"/>
+<path d="M0 610L180 430 300 520 470 360 650 560 800 480 1000 610 1200 450 1400 560 1600 470V900H0Z" fill="#5e3226" opacity=".9"/>
+<path d="M0 700Q300 620 600 700T1200 690 1600 700V900H0Z" fill="#c98c4a"/><path d="M0 790Q400 720 800 790T1600 770V900H0Z" fill="#a8683a"/>
+<use href="#pm" x="230" y="800"/><use href="#pm" x="1330" y="790" transform="translate(2660 0) scale(-1 1)"/><use href="#pm" x="320" y="830" transform="scale(.7) translate(140 360)"/></svg>
+<h1 data-i="ttl" translate="no">Hidden Treasure</h1>
+<p class="d" data-i="intro">Un helicóptero de contrabando te ha dejado en medio de un desierto inmenso. Encuentra los tres cofres de oro y llévalos al punto de entrega.</p>
+<div id="ld"><i></i></div>
+<button id="play" disabled data-i="play">Cargando…</button>
+<details><summary data-i="ctlT">Controles y teclas</summary><div id="ctl1" data-c data-p="ctl" data-t="ctlM"></div></details></div>
+<div id="end" class="o" style="display:none"><h1 id="et"></h1><p id="ep"></p><button id="again" data-i="again"></button></div>
+<div id="tc"><div id="lz"></div><div id="jz"></div><div id="jb"><i id="jk"></i></div>
+<div id="ts"><button class="tb sb" id="tDrop">🗑️</button><button class="tb sb" id="tVcam">🎥</button><button class="tb sb" id="tCam">🔄</button><button class="tb sb" id="tMap">🗺️</button></div>
+<button class="tb" id="tUse">⚒️</button><button class="tb" id="tInt">✋</button><button class="tb" id="tJump">⬆️</button><button class="tb" id="tRun">🏃</button></div>
+<button class="tb sb" id="gear">⚙️</button>
+<script type="module" src="game.js"></script><script src="../portal.js"></script></body></html>

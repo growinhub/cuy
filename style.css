@@ -1,0 +1,158 @@
+@font-face{font-family:Russo;src:url(display.woff2)}
+@font-face{font-family:Nunito;src:url(body.woff2)}
+@font-face{font-family:Nunito;src:url(bold.woff2);font-weight:800}
+*{box-sizing:border-box}
+:root{--cyan:#37f7ff;--pad:7vw;--accent:var(--cyan);color-scheme:dark;scroll-behavior:smooth}
+body{margin:0;color:white;background:radial-gradient(ellipse at 70% 70%,#1d103e,transparent 55%),#060717;font:16px Nunito,Arial,sans-serif}
+canvas{position:fixed;inset:0;pointer-events:none}
+a,button,select{cursor:pointer;color:inherit;text-decoration:none;background:none;border:none;padding:0;font:800 16px Nunito,sans-serif}
+a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #afff44;outline-offset:4px}
+svg{width:21px;height:21px;flex-shrink:0}
+header,nav,.brand,label,.actions,.cta,.actions button,h2,strong,footer,.github,small{display:flex;align-items:center;gap:12px}
+header,label,.actions button,.github,dialog,.card{border:1px solid #ffffff25;background:#17172d85;backdrop-filter:blur(24px)}
+header{position:fixed;inset:0 0 auto;z-index:5;height:78px;padding:0 var(--pad);justify-content:space-between;border-width:0 0 1px;background:#07071ab5}
+.brand{font:24px Russo;gap:5px;letter-spacing:-.7px}
+.brand svg,h2 svg{color:var(--cyan);width:40px;height:36px;margin-right:6px;filter:drop-shadow(0 0 9px #0ef5)}
+.brand span,.active,nav a:hover,footer a:hover,footer button:hover{color:var(--cyan)}
+nav{position:absolute;left:50%;transform:translateX(-50%);gap:38px;color:#c1bfd9}
+nav a{position:relative}
+.active:after{content:'';position:absolute;inset:auto 10% -12px;height:2px;background:var(--cyan);box-shadow:0 0 10px cyan}
+label{position:relative;padding:9px 14px;gap:8px;border-radius:22px;line-height:1}
+label svg{width:18px}
+select{appearance:none;padding-right:19px;margin-right:-21px;position:relative;font-size:14px}
+option{background:#12112a}
+#top{position:relative;min-height:max(720px,100svh);display:flex;align-items:center;padding:115px var(--pad) 95px;overflow:hidden;isolation:isolate}
+.art{position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#070819,transparent 17%),linear-gradient(90deg,#060718b0,transparent 57%),url(arena.svg) right -4vw center / min(69vw,119vh) auto no-repeat,radial-gradient(ellipse 42% 60% at 79% 45%,#8628db99,#3021ac77 55%,transparent),radial-gradient(ellipse 45% 45% at 55% 60%,#0067a58a,transparent);animation:enter 1s both}
+.copy>*{animation:enter .7s both}
+.copy h1{animation-delay:.1s}
+.copy p{animation-delay:.2s}
+.copy .actions{animation-delay:.3s}
+@keyframes enter{from{opacity:0;transform:translateY(22px) scale(.97)}}
+small,.down{font:800 12px Nunito;letter-spacing:2.6px;text-transform:uppercase;color:var(--accent)}
+.copy small{color:#acff56}
+i{width:9px;height:9px;border-radius:100%;background:currentColor;box-shadow:0 0 13px currentColor}
+h1,h2,h3{font-family:Russo,sans-serif;font-weight:400;margin:0}
+h1{font-size:min(8.35vw,15vh);line-height:.91;letter-spacing:-.047em;text-transform:uppercase;margin:26px 0;transform-origin:left}
+em{display:block;font-style:normal;color:var(--cyan);background:linear-gradient(#a6ffff,#19edff 55%,#099cf9);background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 5px 22px #00d9ff42)}
+p{color:#cdcee5;line-height:1.55}
+.copy p{max-width:min(38vw,480px);font-size:clamp(17px,1.45vw,22px);margin:0 0 32px}
+.cta,.actions button,.github,strong{border-radius:14px;padding:0 26px;height:62px;justify-content:center;transition:.23s}
+.cta,strong{background:var(--accent);color:#050920;box-shadow:0 0 28px #00eaff45;font-size:19px;min-width:208px}
+b{border:2px solid;border-radius:50%;width:21px;height:21px;line-height:18px}
+.actions button:hover,.github:hover{border-color:cyan;background:#1a3352}
+.down{position:absolute;bottom:25px;left:50%;transform:translateX(-50%);display:grid;justify-items:center;gap:6px;color:#d4d7f0;font-size:11px}
+.down svg{animation:bounce 1.6s infinite alternate;color:cyan}
+@keyframes bounce{to{transform:translateY(6px)}}
+#games{padding:110px var(--pad) 85px;overflow:hidden}
+h2{font-size:clamp(30px,3vw,54px);margin-bottom:32px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:26px}
+.card{display:block;height:100%;overflow:hidden;border-radius:26px;transition:transform .18s,box-shadow .3s,border-color .3s}
+.cover{aspect-ratio:2.45;background-size:cover;background-position:center;transition:transform .5s}
+.details{padding:28px;position:relative}
+h3{font-size:clamp(27px,2.4vw,48px);margin-top:7px}
+.details p{min-height:3.1em;margin:10px 0 21px}
+strong{min-width:0;width:fit-content;height:43px;border-radius:11px;font-size:16px;box-shadow:none}
+strong svg{width:15px}
+.card:hover{border-color:var(--accent);box-shadow:0 0 32px color-mix(in srgb,var(--accent) 23%,transparent)}
+.card:hover .cover{transform:scale(1.055)}
+.card:hover strong,.cta:hover{animation:pulse 1s infinite alternate}
+@keyframes pulse{to{box-shadow:0 0 27px color-mix(in srgb,var(--accent) 55%,transparent)}}
+footer{position:relative;border-top:1px solid #ffffff24;background:#08091b90;padding:40px var(--pad);justify-content:space-between;flex-wrap:wrap}
+footer button,footer p,footer a{font-size:14px}
+footer button{margin-right:15px}
+.github{height:48px}
+dialog{background:#101026e8;border-radius:22px;padding:35px;width:min(92vw,510px)}
+dialog h2{font-size:27px;margin:0 24px 12px 0}
+dialog button{float:right;font-size:26px}
+dialog::backdrop{background:#030416af;backdrop-filter:blur(8px)}
+@media(max-width:1000px){:root{--pad:5vw}.actions>*{min-width:0;padding:0 17px!important}.copy p{max-width:43vw}.art{background-position:center,center,right -9vw center,center,center}}
+@media(max-width:740px){
+header{height:62px}.brand{font-size:19px}.brand svg{width:31px}nav{display:none}label{padding:6px 12px}
+#top{padding:calc(58px + min(80vw,43svh)) 4vw 79px;justify-content:center;text-align:center;min-height:100svh}
+.art{background:linear-gradient(transparent 62%,#070819 99%),url(arena.svg) center 49px / min(108vw,58svh) auto no-repeat,radial-gradient(ellipse at 60% 35%,#5721b5b8,transparent 66%);height:calc(65px + min(93vw,51svh))}
+.copy p{max-width:440px;margin:0 auto 20px;font-size:16px}
+.copy small,.actions{justify-content:center}
+h1{font-size:min(15.7vw,10svh);margin:16px 0}
+.actions{gap:9px}.actions .cta,.actions button{height:53px;gap:7px;font-size:15px;padding:0 12px!important}.down{bottom:14px;font-size:10px}
+.grid{grid-template-columns:1fr}.details{padding:21px}#games{padding-block:85px 45px}footer{gap:20px}footer p{margin:0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Orbital scene and scroll sequence */
+body{background:#02040d}
+#universe{position:fixed;inset:0 0 auto;height:100vh;height:100lvh;overflow:hidden;pointer-events:none;background:#030614;contain:strict}
+#sky{position:absolute;inset:0 0 auto;height:max(100%,52.381vw);background:url(space/sky.webp) center/cover no-repeat;will-change:transform}
+#space{position:absolute;width:100%;height:100%}
+.art,.art img+img,.copy{will-change:transform,opacity}
+#progress{will-change:transform}
+.card{backdrop-filter:blur(12px)}
+@media(max-width:740px){.card{backdrop-filter:blur(8px)}header{backdrop-filter:blur(12px)}}
+
+header{height:72px;background:linear-gradient(100deg,#080d21d9,#100c2485);border-bottom-color:#b9daff22;box-shadow:0 10px 40px #02041521}
+.brand svg{transform:rotate(-9deg);transition:transform .35s}
+.brand:hover svg{transform:rotate(8deg) scale(1.12)}
+#progress{position:absolute;bottom:-1px;left:0;right:0;height:2px;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,#17d8ff,#aa84ff,#ff53c8);box-shadow:0 0 16px #2ff9}
+#launch{min-height:145svh}
+#top{position:sticky;top:0;min-height:max(660px,100svh);background:linear-gradient(90deg,#020617bc,transparent 71%)}
+.art{inset:50% -2vw auto auto;width:min(64vw,111vh);height:auto;aspect-ratio:1000/850;background:none;margin-top:calc(min(64vw,111vh)*-.405);animation:arrive 1.15s both}
+.art img{position:absolute;inset:0;width:100%;height:100%}
+.art img+img{filter:drop-shadow(0 14px 19px #03062a70);transform-origin:50% 43%}
+@keyframes arrive{from{filter:blur(8px);opacity:0;transform:scale(.76) translateY(36px)}}
+.copy{position:relative;text-shadow:0 3px 22px #010219}
+.copy small{width:max-content;border:1px solid #acff5644;background:#1231197a;padding:8px 15px;border-radius:22px;font-size:11px}
+.copy h1{font-size:min(8.65vw,15vh);transform:skew(-6deg);text-shadow:0 4px 0 #858cb6,0 12px 26px #02041888}
+.copy em{text-shadow:none;background-image:linear-gradient(172deg,#e1ffff 8%,#28fcff 43%,#0795f9 90%);filter:drop-shadow(0 4px 0 #075d99) drop-shadow(0 6px 26px #06e5ff55)}
+.actions,.details{text-shadow:none}
+.cta{background:linear-gradient(118deg,#89ffef,#18eaff 72%);box-shadow:inset 0 1px 2px #fff,0 6px 32px #00eaff42}
+.cta,.window{position:relative;overflow:hidden}
+.cta:after,.window:after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 32%,#fff5 50%,transparent 68%);transform:translateX(-110%);pointer-events:none}
+.cta:after{animation:sweep 4.8s infinite}
+@keyframes sweep{0%,62%{transform:translateX(-110%)}92%,100%{transform:translateX(110%)}}
+.down{color:white;text-shadow:0 1px 7px #000;white-space:nowrap;bottom:22px}
+#games{position:static;isolation:isolate;padding-block:94px 76px;background:linear-gradient(180deg,transparent,#04071a66 22%,#04071a44 88%,#04071a99)}
+#games h2{font-size:clamp(35px,4vw,70px);letter-spacing:-.04em;text-shadow:0 8px 26px #01021c}
+#games h2:after{content:'';height:1px;flex:auto;background:linear-gradient(90deg,#5cf8ff88,transparent);margin-left:18px}
+.grid{gap:clamp(20px,3vw,54px)}
+.grid>div.visible .cover{will-change:translate}
+.card{background:linear-gradient(145deg,#191932b5,#060c21e0);box-shadow:0 22px 54px #0006,inset 0 1px #ffffff20;border-color:#aecff33d;border-radius:30px}
+.card:after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(300px circle at var(--mx) var(--my),#ffffff1d,transparent);opacity:0;transition:.3s}
+.card:hover:after{opacity:1}
+.window{margin:10px 10px 0;border-radius:21px;aspect-ratio:2.24;isolation:isolate}
+.cover{position:absolute;inset:-22px -6%;aspect-ratio:auto;translate:0 var(--drift,0px);background-size:cover}
+.card:hover .cover,.card:focus-visible .cover{transform:scale(1.09) rotate(-1.6deg)}
+.card:hover .window:after{transform:translateX(110%);transition:transform .85s}
+.number{position:absolute;left:15px;top:15px;background:#07081c9c;border:1px solid #ffffff47;font:15px Russo;padding:8px 13px;border-radius:14px;backdrop-filter:blur(12px)}
+.details{padding:24px 30px 26px;display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:12px}
+.details small{font-size:11px}
+.details h3{grid-column:1;letter-spacing:-.03em}
+.details p{grid-column:1/-1;margin:12px 0 0;font-weight:400}
+.details strong{grid-row:1/3;grid-column:2;padding:0 19px;border-radius:24px}
+footer{padding:13px var(--pad);background:#040716cf;backdrop-filter:blur(20px);gap:8px}
+footer button,footer .github{font-size:13px;color:#c6cbe1}
+footer .github{height:34px;padding:0 13px;gap:7px;border-radius:18px}
+footer svg{width:16px}
+@media(min-width:741px) and (max-width:1040px){
+ .art{right:-8vw;width:68vw;margin-top:-26vw}
+ .details{padding:22px}.details strong{padding:0 12px}.details h3{font-size:24px}
+ .copy h1{font-size:8.45vw}
+}
+@media(max-width:740px){
+ header{height:60px}
+ #top{min-height:100svh;background:linear-gradient(0deg,#020516bb 0%,#03081780 43%,transparent 68%);padding-top:calc(55px + min(78vw,42svh))}
+ .art{inset:48px auto auto 50%;width:min(104vw,56svh);margin:0 0 0 max(-52vw,-28svh)}
+ .copy small{margin:auto;padding:6px 12px;font-size:10px}
+ .copy h1{font-size:min(15.7vw,10svh);transform-origin:center}
+ .copy p{font-size:16px;text-shadow:0 2px 6px #000}
+ .down{bottom:11px}
+ .window{aspect-ratio:2}
+ .details{padding:20px;column-gap:6px}.details h3{font-size:clamp(21px,5.6vw,32px)}
+ .details strong{font-size:14px;padding:0 13px;height:36px;gap:6px}
+ .details p{font-size:15px;min-height:0}
+ #games{padding-block:79px 46px}
+ footer{padding:12px 4vw;justify-content:center;gap:10px}footer button{margin:0 4px;font-size:12px}
+}
+@media(prefers-reduced-motion:reduce),(max-height:610px){
+ #launch{min-height:auto}#top{position:relative}
+}
+@media(max-height:610px){#top{min-height:640px}}
+.grid>div:has(:focus-visible){opacity:1!important;transform:none!important}

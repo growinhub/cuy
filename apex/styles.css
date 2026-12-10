@@ -1,0 +1,67 @@
+:root{color-scheme:dark;--bg:#101722;--ink:#f4f7f8;--muted:#a9bac5;--accent:#59f5d1;--glass:rgba(13,23,33,.76);--line:rgba(255,255,255,.15);font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--ink)}[hidden]{display:none!important}#world,#speedlines,#vignette{position:fixed;inset:0;width:100%;height:100%;display:block}#world{touch-action:none}#speedlines,#vignette{pointer-events:none}#vignette{background:radial-gradient(ellipse at 52% 42%,transparent 40%,rgba(4,11,19,.40) 100%)}.glass{background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(16px);box-shadow:0 12px 48px #0003;border-radius:15px}.top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:24px 32px;pointer-events:none}.topright{display:flex;gap:12px;align-items:center;pointer-events:auto}.logo{font-style:italic;font-weight:950;letter-spacing:-.07em;font-size:30px;line-height:.95}.logo span{color:var(--accent);margin-left:4px}.logo small{display:block;font-size:9px;letter-spacing:.18em;font-style:normal;color:var(--muted);margin-top:7px}.tag,.eyebrow{font-size:10px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}select,button,input{font:inherit}button,select{background:#1b2936df;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:12px 16px;cursor:pointer;font-weight:650}button:hover,select:hover{border-color:var(--accent);filter:brightness(1.13)}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}button.primary{color:#08241f;background:var(--accent);border:0;font-weight:900;text-transform:uppercase;letter-spacing:.055em}button:active{transform:translateY(1px)}h1,h2,p{margin:0}h1{font-size:clamp(28px,4vw,48px);letter-spacing:-.055em;line-height:1.04}h2{font-size:19px;letter-spacing:-.03em}p{color:var(--muted);font-size:13px;line-height:1.5}.garage-copy{position:absolute;top:16%;left:3%;width:min(330px,38vw);padding:24px;display:grid;gap:15px}.garage-copy h1{font-size:clamp(25px,3.8vw,42px)}.car-nav{display:flex;align-items:center;justify-content:space-between}.car-nav button{padding:3px 17px;font-size:24px}.stat{margin:9px 0}.stat label,.nitro span{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:5px}.bar{height:5px;background:#ffffff20;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#1f99d3,var(--accent));border-radius:8px;transition:width .15s}.trackinfo{position:absolute;bottom:5%;right:3%;padding:17px 22px;display:grid;gap:7px}.hint{font-size:11px}.overlay{position:absolute;inset:0;background:#08111ab8;display:grid;place-items:center;z-index:10;padding:18px;backdrop-filter:blur(8px)}.dialog{width:min(440px,100%);padding:30px;display:grid;gap:14px;max-height:92vh;overflow:auto}.load{background:#13202c;border-radius:20px}progress{width:100%;accent-color:var(--accent)}#error{color:#ffb7a4;overflow-wrap:anywhere}.settings{width:min(780px,100%)}.settings-head{display:flex;justify-content:space-between;align-items:center}.settings-head button{font-size:24px;padding:3px 13px}#settingsFields{display:grid;grid-template-columns:1fr 1fr;gap:14px}.setting-group{border:1px solid var(--line);padding:13px;border-radius:10px;display:grid;gap:10px}.setting-group h2{color:var(--accent);font-size:13px;text-transform:uppercase;letter-spacing:.1em}.setting-row{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px}.setting-row select{padding:7px;max-width:52%;font-size:12px}.setting-row input[type=range]{width:100px;accent-color:var(--accent)}.setting-row input[type=checkbox]{accent-color:var(--accent);width:19px;height:19px}.setting-row output{min-width:36px;text-align:right;font-size:11px;color:var(--accent)}.race-top{position:absolute;left:20px;top:20px;display:flex;gap:8px}.metric,.timing{padding:10px 14px}.metric span,.timing span{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}.metric strong{display:block;font-size:27px;font-variant-numeric:tabular-nums}.timing{display:grid;gap:3px;min-width:155px}.timing div{display:flex;justify-content:space-between;gap:12px;font-size:12px;font-variant-numeric:tabular-nums}.map{position:absolute;bottom:22px;left:22px;padding:8px;display:grid;justify-items:center}.map canvas{width:210px;height:146px}.map span{color:var(--muted);font-size:10px;letter-spacing:.12em;text-transform:uppercase}.dash{position:absolute;bottom:22px;right:24px;width:210px;display:grid;justify-items:center;gap:9px}.dial{width:184px;height:184px;border-radius:50%;background:conic-gradient(from 220deg,var(--accent) 0deg,var(--accent) var(--rpm,0deg),#43536175 var(--rpm,0deg),#43536175 280deg,transparent 280deg);padding:8px;filter:drop-shadow(0 5px 15px #0008)}.dialinner{border:1px solid var(--line);background:#10202be8;width:100%;height:100%;border-radius:50%;display:flex;flex-direction:column;justify-content:center;align-items:center;font-variant-numeric:tabular-nums}.dialinner strong{font-size:52px;line-height:1;letter-spacing:-.07em}.dialinner small{font-size:10px;letter-spacing:.16em;color:var(--muted)}.dialinner b{font-size:25px;color:var(--accent)}#rpm{font-size:12px;color:var(--muted)}.nitro{width:100%;padding:10px 14px}.nitro .bar{height:7px}.help{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);padding:8px 13px;font-size:10px;color:#d0dde5;white-space:nowrap}#countdown,#notice{position:absolute;left:50%;transform:translateX(-50%);text-align:center;pointer-events:none;text-shadow:0 3px 20px #000}#countdown{top:29%;font-size:clamp(60px,12vw,130px);font-style:italic;font-weight:950;color:var(--accent)}#notice{top:47%;font-size:25px;font-weight:850}#fps{position:absolute;right:68px;top:10px;background:#0b1520bb;padding:5px 8px;font-size:11px;z-index:9}#mirrorWrap{position:absolute;top:16px;left:50%;transform:translateX(-50%);text-align:center;pointer-events:none}#mirror{width:230px;height:75px;border-radius:8px;border:1px solid #ffffff50;transform:scaleX(-1)}#mirrorWrap span{display:block;font-size:9px;letter-spacing:.12em;color:var(--muted)}.touch-aux{position:absolute;right:15px;top:18px;display:flex;flex-direction:column;gap:6px;align-items:flex-end;z-index:5}.touch-aux button{padding:7px 12px;min-width:42px}.touch{display:none}.result-row{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding:12px 0;font-size:14px}.result-row.you{color:var(--accent);font-weight:800}@media(max-width:700px){.top{padding:15px}.tag{display:none}.logo{font-size:23px}.garage-copy{top:auto;bottom:12px;left:12px;width:calc(100% - 24px);padding:13px;gap:8px}.garage-copy h1{font-size:25px}.garage-copy p.hint{display:none}#stats{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.stat{margin:3px 0}.trackinfo{display:none}.race-top{left:8px;top:8px;gap:4px}.metric,.timing{padding:6px 8px}.metric strong{font-size:20px}.timing{min-width:115px}.timing div{font-size:10px}.dash{width:130px;right:8px}.dial{width:125px;height:125px;padding:5px}.dialinner strong{font-size:33px}.dialinner b{font-size:17px}.map{left:8px}.map canvas{width:125px;height:85px}.help{display:none}#settingsFields{grid-template-columns:1fr}#mirrorWrap{top:90px}#mirror{width:130px;height:44px}.dialog{padding:18px}}
+
+/* v2 showroom controls and records */
+.garage-copy{max-height:calc(100dvh - 106px);overflow:auto;scrollbar-width:thin}.v2-options{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:10px 0}.v2-options label{display:grid;gap:4px;font-size:11px;color:#b9d1df}.v2-options select,.v2-options input{width:100%;min-height:32px;background:#17252e;color:white;border:1px solid #536775;border-radius:7px;padding:4px}.v2-options input[type=color]{padding:3px;cursor:pointer}.catalog{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0}.catalog button{font-size:10px;padding:6px;min-height:0;flex:1 1 28%;line-height:1.2}.catalog button.active{border-color:#65f4d2;color:#65f4d2;background:#12413f}.trackinfo h3{font-size:12px;margin:10px 0 5px;text-transform:uppercase;letter-spacing:.08em}.record-row{display:flex;justify-content:space-between;gap:10px;font-size:12px;margin:5px 0}.trackinfo #records{max-height:145px;overflow:auto}.garage-copy .stat{margin-block:4px}.garage-copy h1{font-size:clamp(23px,3vw,42px)}@media(max-width:700px){.garage-copy{max-height:53dvh}.trackinfo{display:none}}
+
+.mobile-records{display:none;font-size:12px;margin:6px 0}.mobile-records summary{cursor:pointer;color:#a8e8dd}@media(max-width:700px){.mobile-records{display:block}}
+
+
+/* ---- Modo táctil / PC (se fija con data-input en <html>: automático o elegido en Ajustes) ---- */
+html[data-input=pc] .touch-aux button:not(.pause-touch){display:none}
+html[data-input=touch]{--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
+html[data-input=touch],html[data-input=touch] body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+html[data-input=touch] .touch{display:flex;position:absolute;bottom:calc(8px + var(--sb));left:calc(12px + var(--sl));right:calc(12px + var(--sr));justify-content:space-between;align-items:flex-end;touch-action:none;pointer-events:none}
+html[data-input=touch] .touch div{display:flex;gap:8px;align-items:flex-end}
+html[data-input=touch] .touch button{pointer-events:auto;min-width:60px;min-height:60px;padding:14px 12px;background:#122230c9;border-radius:14px;font-size:17px;user-select:none;-webkit-user-select:none;touch-action:none}
+html[data-input=touch] .touch button[data-key=gas]{min-width:84px;min-height:84px;font-size:24px}
+html[data-input=touch] .touch button[data-key=brake]{min-width:70px;min-height:70px}
+html[data-input=touch] .touch button[data-key=left],html[data-input=touch] .touch button[data-key=right]{min-width:80px;min-height:80px;font-size:24px}
+html[data-input=touch] .touch button.on{background:#1f5a57;border-color:var(--accent);color:#fff;transform:scale(.96)}
+html[data-input=touch] .touch-aux{right:calc(15px + var(--sr));top:calc(14px + var(--st))}
+html[data-input=touch] .touch-aux button{min-width:46px;min-height:46px;font-size:16px;background:#122230c9}
+html[data-input=touch] .race-top{left:calc(20px + var(--sl));top:calc(20px + var(--st))}
+html[data-input=touch] .map{left:calc(22px + var(--sl));bottom:calc(112px + var(--sb))}
+html[data-input=touch] .dash{right:calc(24px + var(--sr));bottom:calc(112px + var(--sb))}
+html[data-input=touch] .help{display:none}
+html[data-input=touch] .dialog{max-height:92dvh}
+html[data-input=touch] .setting-row{min-height:42px}
+html[data-input=touch] .setting-row select{padding:10px;font-size:14px}
+html[data-input=touch] .setting-row input[type=range]{width:140px;height:28px}
+html[data-input=touch] .setting-row input[type=checkbox]{width:26px;height:26px}
+html[data-input=touch] button,html[data-input=touch] select{min-height:42px}
+.input-note,.fs-note{font-size:11px;color:var(--muted);line-height:1.4}
+.setting-group .input-note:empty{display:none}
+@media(max-width:700px){
+ html[data-input=touch] .race-top{left:calc(8px + var(--sl));top:calc(8px + var(--st))}
+ html[data-input=touch] .map{left:calc(8px + var(--sl))}
+ html[data-input=touch] .dash{right:calc(8px + var(--sr))}
+ html[data-input=touch] .touch-aux{right:calc(8px + var(--sr));top:calc(8px + var(--st))}
+ html[data-input=touch] #fps{right:auto;left:50%;transform:translateX(-50%)}
+}
+/* Móviles en horizontal: HUD y garaje más compactos */
+@media(max-height:520px){
+ html[data-input=touch] .touch button{min-width:52px;min-height:52px;padding:10px}
+ html[data-input=touch] .touch button[data-key=gas]{min-width:72px;min-height:72px}
+ html[data-input=touch] .touch button[data-key=brake]{min-width:60px;min-height:60px}
+ html[data-input=touch] .touch button[data-key=left],html[data-input=touch] .touch button[data-key=right]{min-width:68px;min-height:68px}
+ html[data-input=touch] .map{bottom:calc(88px + var(--sb))}
+ html[data-input=touch] .dash{bottom:calc(88px + var(--sb));width:130px}
+ html[data-input=touch] .dial{width:112px;height:112px;padding:5px}
+ html[data-input=touch] .dialinner strong{font-size:30px}
+ html[data-input=touch] .dialinner b{font-size:16px}
+ html[data-input=touch] .nitro{padding:6px 10px}
+ html[data-input=touch] .map canvas{width:120px;height:82px}
+ html[data-input=touch] .metric strong{font-size:19px}
+ html[data-input=touch] .metric,html[data-input=touch] .timing{padding:5px 8px}
+ html[data-input=touch] .timing{min-width:112px}
+ html[data-input=touch] .timing div{font-size:10px}
+ html[data-input=touch] #mirrorWrap{top:6px}
+ html[data-input=touch] .touch-aux{flex-direction:row;flex-wrap:wrap;justify-content:flex-end;max-width:45vw}
+ html[data-input=touch] .top{padding:8px 14px}
+ html[data-input=touch] .logo{font-size:20px}
+ html[data-input=touch] .logo small{display:none}
+ html[data-input=touch] .garage-copy{top:54px;max-height:calc(100dvh - 62px);width:min(320px,46vw);padding:14px;gap:8px}
+ html[data-input=touch] .trackinfo{display:none}
+ html[data-input=touch] .mobile-records{display:block}
+ html[data-input=touch] #settingsFields{grid-template-columns:1fr 1fr}
+}

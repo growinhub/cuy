@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="color-scheme" content="dark">
+<title translate="no">Pongg</title>
+<!-- Tipografía de la interfaz: Chakra Petch (el título "Pongg" conserva su fuente neón original) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="css/pongg.css" rel="stylesheet">
+</head>
+<body>
+<div id="bg"></div>
+
+<!-- marcador y avisos -->
+<div id="scores" class="hidden"><span id="scoreLeft" class="score blue">0</span><span id="scoreRight" class="score red">0</span></div>
+<div id="toast"></div>
+
+<!-- barra superior: pausa, ajustes, FPS -->
+<div id="topbar" class="hidden">
+	<button id="btnPause" class="icon" title="Pausa" aria-label="Pausa">❚❚</button>
+	<button id="btnSettings" class="icon" title="Ajustes" aria-label="Ajustes">⚙</button>
+	<span id="fps" class="hidden">0 FPS</span>
+</div>
+
+<div id="rotate">Gira el dispositivo para ver la pista más grande</div>
+<div id="escHold" class="hidden">Mantén Esc para salir de pantalla completa<i></i></div>
+
+<!-- menú principal -->
+<div id="menu" class="panel center">
+	<h1 class="logo" translate="no">Pongg</h1>
+	<p class="tagline">Juega a Pongg en 3D: compite en modo 2 jugadores o enfréntate a una IA con ajustes personalizados.</p>
+	<label>Modo de juego</label>
+	<div class="seg" id="modeSeg"><button data-v="2p">2 jugadores</button><button data-v="ai">Vs IA</button></div>
+	<div id="diffBox" class="hidden">
+		<label>Dificultad</label>
+		<div class="seg" id="diffSeg"><button data-v="easy">Fácil</button><button data-v="normal">Normal</button><button data-v="hard">Difícil</button></div>
+	</div>
+	<label><span>Velocidad de la pelota</span> · <b id="spVal">100%</b></label>
+	<input type="range" id="speed" min="0.015" max="0.045" step="0.001" value="0.03">
+	<label>Comportamiento de velocidad</label>
+	<div class="seg" id="speedSeg"><button data-v="constant">Constante</button><button data-v="progressive">Progresiva</button></div>
+	<small class="hint">Progresiva: sube en cada golpe y se reinicia al marcar.</small>
+	<div class="row">
+		<button id="btnPlay" class="btn play">Jugar</button>
+		<button id="btnControls" class="btn secondary">Controles</button>
+	</div>
+	<button id="btnMenuSettings" class="btn secondary compact">Ajustes</button>
+</div>
+
+<!-- controles -->
+<div id="controls" class="panel center hidden">
+	<h2>Controles</h2>
+	<p>Haz rebotar la pelota con tu pala y mándala al otro lado. Si la pelota pasa tu pala, punto para el rival. ¡Gana quien llegue a 7 puntos!</p>
+	<div class="only-pc">
+	<div id="twoKeys">
+		<h3>Modo 2 jugadores</h3>
+		<p><b class="blue">Jugador 1 · izquierda (azul)</b><br><kbd>W</kbd> <span>Arriba</span> · <kbd>S</kbd> <span>Abajo</span></p>
+		<p><b class="red">Jugador 2 · derecha (roja)</b><br><kbd>↑</kbd> <span>Arriba</span> · <kbd>↓</kbd> <span>Abajo</span></p>
+	</div>
+	<div id="aiKeys" class="hidden">
+		<h3>Modo 1 jugador vs IA</h3>
+		<p><b class="blue">Jugador 1 · izquierda (azul)</b><br><kbd>W</kbd> <kbd>S</kbd> / <kbd>↑</kbd> <kbd>↓</kbd></p>
+		<p>Tú controlas la pala azul con W / S (o con las flechas ↑ / ↓). La pala roja la maneja la IA.</p>
+	</div>
+	<p><kbd>ESC</kbd> — <span>Pulsa ESC para pausar o reanudar.</span></p>
+	</div>
+	<div class="only-touch">
+		<p>Desliza el dedo arriba y abajo: la pala sigue tu dedo.</p>
+		<p><b class="blue">2 jugadores:</b> el azul toca la mitad izquierda y el <b class="red">rojo</b> la derecha, a la vez.</p>
+		<p><b class="blue">Vs IA:</b> toca cualquier parte de la pantalla.</p>
+		<p>Usa ❚❚ para pausar.</p>
+	</div>
+	<button id="btnControlsBack" class="btn secondary">Cerrar</button>
+</div>
+
+<!-- pausa -->
+<div id="pauseMenu" class="panel center hidden">
+	<h2 id="pauseTitle">Pausa</h2>
+	<button id="btnResume" class="btn play">Reanudar partida</button>
+	<button id="btnRestart" class="btn secondary">Reiniciar partida</button>
+	<button id="btnToMenu" class="btn secondary">Volver al menú principal</button>
+	<h3>Configuración</h3>
+	<label>Volumen general</label><input type="range" id="volume" min="0" max="1" step="0.05">
+	<label>Brillo de pantalla</label><input type="range" id="brightness" min="40" max="130" step="1">
+	<label class="check"><input type="checkbox" id="showFps"> <span>Mostrar contador de FPS</span></label>
+</div>
+
+<!-- ajustes -->
+<div id="settings" class="panel side hidden">
+	<h2>Ajustes</h2>
+	<label>Modo de control</label>
+	<div class="seg" id="ctrlSeg"><button data-v="auto">Automático</button><button data-v="touch">Táctil</button><button data-v="pc">PC</button></div>
+	<small class="hint" id="ctrlHint"></small>
+	<label class="check"><input type="checkbox" id="fullscreen"> Pantalla completa</label>
+	<small class="hint" id="fsHint"></small>
+	<h3>Fondo del Pong</h3>
+	<label class="check"><input type="radio" name="bgMode" value="random"> <span>Color aleatorio</span></label>
+	<label class="check"><input type="radio" name="bgMode" value="color"> <span>Color personalizado</span></label>
+	<div class="sub hidden" data-key="bgMode" data-for="color"><input type="color" id="bgColor"></div>
+	<label class="check"><input type="radio" name="bgMode" value="nature"> <span>Naturaleza</span></label>
+	<div class="sub hidden" data-key="bgMode" data-for="nature"><select id="bgNature"><option value="mountains">Montañas</option><option value="space">Espacio</option><option value="landscape">Paisaje</option></select></div>
+	<label class="check"><input type="radio" name="bgMode" value="image"> <span>Imagen personalizada</span></label>
+	<label class="drop" id="dropBg"><span class="only-pc">Arrastra una imagen aquí o haz clic para subirla</span><span class="only-touch">Toca para subir una imagen</span><input type="file" accept="image/*" hidden></label>
+
+	<h3>Terreno de juego</h3>
+	<label>Deporte</label>
+	<div class="seg tiles" id="courtSportSeg">
+		<button data-v="football"><i class="thumb" data-sport="football"></i><span>Fútbol</span></button>
+		<button data-v="basketball"><i class="thumb" data-sport="basketball"></i><span>Básquet</span></button>
+	</div>
+	<label>Material</label>
+	<div class="seg tiles" id="courtMatSeg">
+		<button data-v="cement"><i class="thumb" data-mat="cement"></i><span>Cemento</span></button>
+		<button data-v="wood"><i class="thumb" data-mat="wood"></i><span>Madera</span></button>
+		<button data-v="dirt"><i class="thumb" data-mat="dirt"></i><span>Tierra</span></button>
+		<button data-v="grass"><i class="thumb" data-mat="grass"></i><span>Césped</span></button>
+	</div>
+	<label>Color liso personalizado</label>
+	<div class="swatches" id="courtSwatches">
+		<button class="sw" data-c="#2e7d32" style="--c:#2e7d32" aria-label="#2e7d32"></button><button class="sw" data-c="#1f5fae" style="--c:#1f5fae" aria-label="#1f5fae"></button><button class="sw" data-c="#b4532a" style="--c:#b4532a" aria-label="#b4532a"></button><button class="sw" data-c="#c9a86a" style="--c:#c9a86a" aria-label="#c9a86a"></button><button class="sw" data-c="#4b5563" style="--c:#4b5563" aria-label="#4b5563"></button><button class="sw" data-c="#1b1f2a" style="--c:#1b1f2a" aria-label="#1b1f2a"></button><button class="sw" data-c="#6d3fb5" style="--c:#6d3fb5" aria-label="#6d3fb5"></button><button class="sw" data-c="#0f766e" style="--c:#0f766e" aria-label="#0f766e"></button>
+		<input type="color" id="courtColor" title="Color personalizado" aria-label="Color personalizado">
+	</div>
+	<small class="hint">Sustituye al material y mantiene las líneas del deporte.</small>
+
+	<h3>Espectador</h3>
+	<label class="check"><input type="radio" name="skinMode" value="default"> <span>Skin por defecto (Pacheco)</span></label>
+	<label class="check"><input type="radio" name="skinMode" value="import"> <span>Importar skin</span></label>
+	<label class="drop" id="dropSkin"><span class="only-pc">Arrastra un .png aquí o haz clic para subirlo</span><span class="only-touch">Toca para subir un .png</span><input type="file" accept="image/png" hidden></label>
+	<small class="hint">Puedes descargar skins desde <a href="https://www.minecraftskins.com" target="_blank" rel="noopener">minecraftskins.com</a> y arrastrarlas o subirlas aquí.</small>
+	<button id="btnSettingsClose" class="btn secondary">Cerrar</button>
+</div>
+
+<script src="vendor/tquery/tquery-bundle.js"></script>
+<script src="vendor/tquery/tquery.norequirejs.js"></script>
+<script src="vendor/tquery/tquery.meshlambertmaterial.js"></script>
+<script src="vendor/tquery/tquery.meshphongmaterial.js"></script>
+<script src="vendor/tquery/tquery.meshbasicmaterial.js"></script>
+<script src="vendor/tquery/tquery.light.shadow.js"></script>
+<script src="vendor/webaudio.js/webaudio.js"></script>
+<script src="vendor/webaudio.js/webaudio.sound.jsfx.js"></script>
+<script src="vendor/jsfx/audio.js"></script>
+<script src="vendor/jsfx/jsfx.js"></script>
+<script src="vendor/jsfx/jsfxlib.js"></script>
+<script src="vendor/tquery/Tween.js"></script>
+<script src="vendor/tquery/tquery.tween.js"></script>
+<script src="vendor/fireworks.js/fireworks-bundle.js"></script>
+<script src="vendor/fireworks.js/comboemitter.js"></script>
+<script src="vendor/fireworks.js/comboemitter_smokepuff.js"></script>
+<!-- código del juego (orden importante) -->
+<script src="js/config.js"></script>
+<script src="js/skin-default.js"></script>
+<script src="js/textos.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/spectator.js"></script>
+<script src="js/court.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/game.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/device.js"></script>
+<script src="js/main.js"></script>
+<script src="../../portal.js"></script></body>
+</html>

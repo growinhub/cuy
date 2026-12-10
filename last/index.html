@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="viewport-fit=cover,width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"
+    />
+    <title translate="no">Last Standing</title>
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <canvas id="world"></canvas>
+    <div id="ui">Preparando el estadio…</div>
+    <div id="touch">
+      <div id="stick"><i></i></div>
+      <button id="dash" aria-label="Impulso">➤</button
+      ><button id="jump" aria-label="Saltar">↑</button>
+    </div>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <div id="escapeHold" class="glass" hidden>Mantén Esc para salir</div>
+    <div id="fps"></div>
+    <script type="module" src="/src/main.js"></script>
+  <script src="../portal.js"></script></body>
+</html>

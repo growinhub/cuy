@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#87CEEB" />
+    <title translate="no">Sweet Basket</title>
+
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <main id="game" aria-label="Sweet Basket">
+      <div id="scene"></div>
+      <div id="effects" aria-hidden="true"></div>
+      <div class="vignette"></div>
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-icon">🍓</span><span translate="no">Sweet Basket</span>
+        </div>
+      </header>
+      <section id="menu" class="overlay">
+        <div class="panel menu-panel">
+          <div class="eyebrow">PEQUEÑAS FRUTAS, GRANDES AVENTURAS</div>
+          <div class="hero-icon" aria-hidden="true">🧺</div>
+          <h1 translate="no">Sweet Basket</h1>
+          <p class="subtitle">
+            ¡Atrapa la fruta, esquiva las bombas y supera tu récord!
+          </p>
+          <div class="section-label">ELIGE TU MODO</div>
+          <div class="modes" role="group" aria-label="ELIGE TU MODO">
+            <button class="mode active" data-mode="classic" aria-pressed="true">
+              <span class="mode-icon">♥</span><strong>Clásico</strong
+              ><small>3 vidas</small></button
+            ><button class="mode" data-mode="timed" aria-pressed="false">
+              <span class="mode-icon">⏱</span><strong>Contrarreloj</strong
+              ><small>60 segundos</small></button
+            ><button class="mode" data-mode="zen" aria-pressed="false">
+              <span class="mode-icon">✿</span><strong>Zen</strong
+              ><small>Sin prisa</small>
+            </button>
+          </div>
+          <div class="difficulty-control">
+            <div class="difficulty-heading">
+              <label for="difficultyNumber">Dificultad</label>
+              <div class="difficulty-number">
+                <input
+                  id="difficultyNumber"
+                  type="number"
+                  min="1"
+                  max="100"
+                  step="1"
+                  value="50"
+                  inputmode="numeric"
+                  aria-describedby="difficultyHint"
+                /><span aria-hidden="true">%</span>
+              </div>
+            </div>
+            <input
+              id="difficultyRange"
+              type="range"
+              min="1"
+              max="100"
+              step="1"
+              value="50"
+              aria-label="Dificultad"
+              aria-describedby="difficultyHint"
+            />
+            <div class="difficulty-labels">
+              <span>Fácil</span><span>Difícil</span>
+            </div>
+            <p id="difficultyHint">
+              Más dificultad: más frutas y mayor velocidad.
+            </p>
+          </div>
+          <button id="play" class="btn primary">
+            <span>▶</span><span>Jugar</span>
+          </button>
+          <div class="menu-bottom">
+            <button id="settingsOpen" class="btn secondary">
+              <span>⚙</span><span>Ajustes</span>
+            </button>
+            <div class="record">
+              <span>🏆</span>
+              <div><small>Récord</small><strong id="menuRecord">0</strong></div>
+            </div>
+          </div>
+          <p class="hint">Mueve la cesta para atrapar frutas</p>
+        </div>
+      </section>
+      <section id="hud" hidden>
+        <div class="hud-card">
+          <small>Puntos</small><strong id="score">0</strong>
+        </div>
+        <div class="hud-card combo">
+          <small>Combo</small><strong id="combo">×1</strong>
+        </div>
+        <div class="hud-card">
+          <small id="statusLabel">Vidas</small
+          ><strong id="statusValue">♥ ♥ ♥</strong>
+        </div>
+        <button id="inSettings" class="btn pause" aria-label="Ajustes">⚙</button
+        ><button id="pause" class="btn pause" aria-label="Pausa">Ⅱ</button>
+        <div id="power" hidden>
+          <span>❄</span><span>Tiempo lento</span>
+          <div class="power-track"><div id="powerBar"></div></div>
+        </div>
+      </section>
+      <section id="pauseMenu" class="overlay" hidden>
+        <div class="panel compact">
+          <span class="hero-icon">⏸</span>
+          <h2>En pausa</h2>
+          <button id="resume" class="btn primary">Continuar</button
+          ><button id="pauseSettings" class="btn secondary">Ajustes</button
+          ><button id="pauseHome" class="btn secondary">Menú principal</button>
+        </div>
+      </section>
+      <section id="gameOver" class="overlay" hidden>
+        <div class="panel compact">
+          <span class="hero-icon">🏆</span>
+          <h2>¡Partida terminada!</h2>
+          <p id="newRecord" class="new-record" hidden>¡Nuevo récord!</p>
+          <div class="results">
+            <div><small>Puntos</small><strong id="finalScore">0</strong></div>
+            <div><small>Récord</small><strong id="finalRecord">0</strong></div>
+            <div>
+              <small>Frutas atrapadas</small><strong id="finalCaught">0</strong>
+            </div>
+          </div>
+          <button id="replay" class="btn primary">Volver a jugar</button
+          ><button id="overSettings" class="btn secondary">Ajustes</button
+          ><button id="overHome" class="btn secondary">Menú principal</button>
+        </div>
+      </section>
+      <dialog aria-label="Ajustes" id="settings" class="panel settings-panel">
+        <div class="settings-title">
+          <h2>Ajustes</h2>
+          <button id="closeSettings" class="close" aria-label="Cerrar">
+            ×
+          </button>
+        </div>
+        <div class="setting">
+          <label for="control">Controles</label
+          ><select id="control">
+            <option value="auto">Automático</option>
+            <option value="touch">Táctil</option>
+            <option value="pc">PC</option></select
+          ><small id="controlInfo"></small>
+        </div>
+        <div class="setting">
+          <span>Pantalla completa</span
+          ><button class="btn secondary" id="full">Activar</button
+          ><small id="fullInfo" role="status"></small>
+        </div>
+        <div class="setting" id="keyboardSpeed">
+          <label for="sensitivity">Velocidad del teclado</label
+          ><output id="sensitivityLabel" for="sensitivity"></output
+          ><input
+            id="sensitivity"
+            type="range"
+            min="1"
+            max="3"
+            step="1"
+            value="2"
+          />
+        </div>
+        <div class="setting">
+          <label for="quality">Calidad gráfica</label
+          ><select id="quality">
+            <option value="low">Baja</option>
+            <option value="high">Alta</option>
+          </select>
+        </div>
+        <div class="setting">
+          <label for="sound">Sonido</label
+          ><label class="switch"
+            ><input id="sound" type="checkbox" checked /><span></span
+          ></label>
+        </div>
+        <div class="setting">
+          <label for="theme">Escenario</label
+          ><select id="theme">
+            <option value="day">Día soleado</option>
+            <option value="sunset">Atardecer dorado</option>
+          </select>
+        </div>
+        <button id="saveSettings" class="btn primary">¡Listo!</button>
+      </dialog>
+      <div id="loadError" class="overlay" hidden>
+        <div class="panel compact">
+          <h2>No se ha podido iniciar</h2>
+          <p>
+            Comprueba que el navegador admite WebGL 2 y que has extraído todos
+            los archivos del ZIP.
+          </p>
+          <button class="btn primary" onclick="location.reload()">
+            Reintentar
+          </button>
+        </div>
+      </div>
+    </main>
+    <script>
+      function loadError() {
+        document.querySelector("#loadError").hidden = false;
+        document.querySelector("#menu").hidden = true;
+      }
+      window.addEventListener("error", loadError, { once: true });
+    </script>
+    <script src="game.js" onerror="loadError()"></script>
+  <script src="../portal.js"></script></body>
+</html>

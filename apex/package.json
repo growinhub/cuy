@@ -1,0 +1,11 @@
+{
+  "name": "costa-apex",
+  "version": "3.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "npx serve .",
+    "check": "node --check audio.js && node --check cars.config.js && node --check cars.js && node --check effects.js && node --check ghost.js && node --check i18n.js && node --check device.js && node --check lighting.js && node --check main.js && node --check physics.js && node --check track.js && node --check track-math.js && node --check race-tuning.js && node --check race-tuning-tests.mjs",
+    "test": "node tests.mjs && node device-tests.mjs && node track-tests.mjs && node race-tuning-tests.mjs"
+  }
+}

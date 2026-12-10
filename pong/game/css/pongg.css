@@ -1,0 +1,176 @@
+/* ==========================================================================
+   PonGG · pongg.css
+   Paleta: fondo oscuro translúcido (glass) + naranja cálido. Sin estilos nativos del navegador.
+   ========================================================================== */
+:root {
+	--bright: 1;
+	--orange: #ff7a00;                         /* marca (bordes, brillos, título neón) */
+	--orange-hi: #ff9a3c;                      /* hover / bordes activos */
+	--orange-fill-a: #ef7408; --orange-fill-b: #d15c00;   /* relleno de seleccionado: contraste con texto blanco */
+	--ink: 10, 12, 28;                         /* rgb del panel oscuro */
+	--text: #f4f5fb;
+	--muted: rgba(244, 245, 251, .72);
+	--stroke: rgba(255, 255, 255, .16);
+	--glass: rgba(255, 255, 255, .07);
+	--glass-hi: rgba(255, 122, 0, .16);
+	--font: "Chakra Petch", "Rajdhani", "Segoe UI", system-ui, Arial, sans-serif;   /* tipografía de la interfaz */
+	color-scheme: dark;                        /* controles y scrollbars nativos en oscuro */
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; height: 100%; overflow: hidden; font-family: var(--font); color: var(--text); background: #000; -webkit-font-smoothing: antialiased; }
+body { -webkit-user-select: none; user-select: none; }          /* sin selección de texto azul al hacer clic/arrastrar */
+input, select { -webkit-user-select: auto; user-select: auto; }
+::selection { background: rgba(255, 122, 0, .45); color: #fff; }
+#bg { position: fixed; inset: 0; z-index: 0; }
+#bg, canvas { filter: brightness(var(--bright)); }
+.hidden { display: none !important; }
+
+/* marcador (centrado arriba, sin tapar la acción) */
+#scores { position: fixed; top: 8px; left: 0; right: 0; z-index: 5; display: flex; justify-content: center; gap: 22vw; pointer-events: none; }
+.score { font-size: clamp(2.5rem, 9vw, 5.5rem); font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; text-shadow: 0 0 .25em currentColor; }
+.blue { color: #5b9bff; } .red { color: #ff6b6b; }
+#toast { position: fixed; top: 22%; left: 50%; transform: translateX(-50%); z-index: 6; padding: .5em 1.3em; border-radius: 999px; background: rgba(var(--ink), .72); border: 1px solid var(--stroke);
+	backdrop-filter: blur(6px); font-weight: 700; letter-spacing: .02em; opacity: 0; transition: opacity .25s; pointer-events: none; }
+#toast.on { opacity: 1; }
+
+/* ==========================================================================
+   BOTONES — un único lenguaje visual para TODOS (.btn, .seg button, .icon, .sw…)
+   · base: cristal oscuro + borde sutil · hover: naranja limpio · activo/seleccionado: naranja cálido
+   · sin appearance nativo, sin contorno/relleno azul, sin resaltado táctil
+   ========================================================================== */
+button { -webkit-appearance: none; appearance: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: transparent; color: inherit;
+	font: inherit; text-align: center; cursor: pointer; outline: none; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+button::-moz-focus-inner { border: 0; padding: 0; }
+button:focus, button:active, select:focus, input:focus { outline: none; }
+
+.btn, .seg button, .icon {
+	background: var(--glass); border: 1px solid var(--stroke); color: var(--text);
+	-webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06);
+	transition: background .16s, border-color .16s, box-shadow .16s, transform .12s, color .16s;
+}
+.btn:hover, .seg button:hover, .icon:hover { background: var(--glass-hi); border-color: rgba(255, 122, 0, .7); color: #fff; }
+.btn:active, .seg button:active, .icon:active { transform: translateY(1px) scale(.985); background: rgba(255, 122, 0, .26); }
+/* seleccionado / principal */
+.seg button.on, .btn.play, .btn.play:hover {
+	background: linear-gradient(180deg, var(--orange-fill-a), var(--orange-fill-b)); border-color: var(--orange-hi); color: #fff;
+	text-shadow: 0 1px 1px rgba(0, 0, 0, .35); box-shadow: 0 6px 18px rgba(255, 122, 0, .28), inset 0 1px 0 rgba(255, 255, 255, .28);
+}
+.seg button.on:hover, .btn.play:hover { filter: brightness(1.08); }
+/* foco de teclado (solo al navegar con Tab): anillo naranja discreto; el clic de ratón nunca lo muestra */
+button:focus-visible, .sw:focus-visible, input[type=color]:focus-visible, select:focus-visible { box-shadow: 0 0 0 2px rgba(var(--ink), .9), 0 0 0 4px var(--orange-hi); }
+
+.btn { display: block; width: 100%; margin-top: 10px; padding: 12px 16px; border-radius: 12px; font-size: 1.05rem; font-weight: 700; letter-spacing: .03em; }
+.btn:hover:not(.play) { transform: translateY(-1px); }
+.btn.compact { width: auto; margin: 12px auto 0; padding: 8px 18px; font-size: .9rem; font-weight: 600; border-radius: 999px; }
+#btnMenuSettings::before { content: "⚙"; margin-right: .55em; opacity: .85; }
+.row { display: flex; gap: 10px; margin-top: 16px; } .row .btn { flex: 1; margin-top: 0; }
+
+.seg { display: flex; gap: 6px; }
+.seg button { flex: 1; min-width: 0; padding: 9px 6px; border-radius: 10px; font-size: .92rem; font-weight: 600; }
+
+/* barra superior */
+#topbar { position: fixed; top: 10px; left: 10px; z-index: 7; display: flex; align-items: center; gap: 8px; }
+.icon { width: 42px; height: 42px; border-radius: 11px; font-size: 18px; line-height: 1; background: rgba(var(--ink), .6); }
+#fps { padding: 7px 11px; border-radius: 9px; background: rgba(var(--ink), .6); border: 1px solid var(--stroke); font-size: .8rem; font-weight: 600; letter-spacing: .04em; font-variant-numeric: tabular-nums; }
+
+/* ==========================================================================
+   PANELES (modales y menús)
+   ========================================================================== */
+.panel { position: fixed; z-index: 10; max-height: 94vh; overflow: auto; padding: 22px 18px; border-radius: 18px; background: rgba(var(--ink), .62);
+	-webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border: 1px solid var(--stroke); box-shadow: 0 10px 40px rgba(0, 0, 0, .45); text-align: center;
+	scrollbar-gutter: stable both-edges; }
+.panel.center { top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(92vw, 460px); }
+.panel.side { top: 50%; right: 16px; transform: translateY(-50%); width: min(92vw, 360px); text-align: left; z-index: 11; }
+.panel label { display: block; margin: 12px 0 5px; font-size: .92rem; font-weight: 500; opacity: .92; }
+.panel h2 { margin: 0 0 10px; letter-spacing: .03em; } .panel h2 small { display: block; font-size: .6em; font-weight: 600; margin-top: 4px; }
+.panel h3 { margin: 16px 0 4px; font-size: 1rem; font-weight: 700; letter-spacing: .05em; border-top: 1px solid var(--stroke); padding-top: 12px; }
+.hint { display: block; margin: 6px 0; font-size: .8rem; opacity: .7; } .hint a, .panel a { color: #ffb066; }
+p { line-height: 1.45; }
+
+/* título neón: se conserva EXACTAMENTE la tipografía y el resplandor originales */
+.logo { margin: 4px 0 6px; font-family: "Segoe UI", system-ui, Arial, sans-serif; font-size: clamp(3rem, 12vw, 4.8rem); letter-spacing: .08em; font-weight: 900; color: #fff;
+	text-shadow: 0 0 6px #fff, 0 0 14px #ff7a00, 0 0 28px #ff7a00, 0 0 48px #ff3d00; animation: flicker 4s infinite; }
+@keyframes flicker { 0%, 92%, 100% { opacity: 1; } 94% { opacity: .75; } 96% { opacity: 1; } 97% { opacity: .8; } }
+.tagline { margin: 0 0 8px; opacity: .9; }
+
+/* ==========================================================================
+   CONTROLES DE FORMULARIO sin estilo nativo
+   ========================================================================== */
+select { -webkit-appearance: none; appearance: none; font: inherit; font-size: .9rem; font-weight: 500; color: var(--text); cursor: pointer;
+	background: var(--glass) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23ffb066' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 10px center;
+	border: 1px solid var(--stroke); border-radius: 9px; padding: 7px 30px 7px 11px; transition: border-color .16s, background-color .16s; }
+select:hover { border-color: rgba(255, 122, 0, .7); background-color: var(--glass-hi); }
+select option { background: #14172c; color: var(--text); }
+
+input[type=color] { -webkit-appearance: none; appearance: none; width: 38px; height: 30px; padding: 3px; cursor: pointer; background: var(--glass); border: 1px solid var(--stroke); border-radius: 9px; }
+input[type=color]::-webkit-color-swatch-wrapper { padding: 0; }
+input[type=color]::-webkit-color-swatch { border: 0; border-radius: 6px; }
+input[type=color]::-moz-color-swatch { border: 0; border-radius: 6px; }
+input[type=color]:hover { border-color: rgba(255, 122, 0, .7); }
+
+input[type=range] { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 22px; margin: 2px 0; padding: 0; background: transparent; cursor: pointer; --p: 50%; }
+input[type=range]::-webkit-slider-runnable-track { height: 6px; border-radius: 99px; background: linear-gradient(90deg, var(--orange) var(--p), rgba(255, 255, 255, .18) var(--p)); }
+input[type=range]::-moz-range-track { height: 6px; border-radius: 99px; background: rgba(255, 255, 255, .18); }
+input[type=range]::-moz-range-progress { height: 6px; border-radius: 99px; background: var(--orange); }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 18px; height: 18px; margin-top: -6px; border-radius: 50%; background: #fff; border: 3px solid var(--orange); box-shadow: 0 2px 8px rgba(0, 0, 0, .5); }
+input[type=range]::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: #fff; border: 3px solid var(--orange); box-shadow: 0 2px 8px rgba(0, 0, 0, .5); }
+
+input[type=checkbox], input[type=radio] { -webkit-appearance: none; appearance: none; display: grid; place-content: center; flex: none; width: 18px; height: 18px; margin: 0; cursor: pointer;
+	background: var(--glass); border: 1.5px solid rgba(255, 255, 255, .4); border-radius: 5px; transition: background .15s, border-color .15s; }
+input[type=radio] { border-radius: 50%; }
+input[type=checkbox]:checked, input[type=radio]:checked { background: linear-gradient(180deg, var(--orange-fill-a), var(--orange-fill-b)); border-color: var(--orange-hi); }
+input[type=checkbox]:checked::after { content: ""; width: 5px; height: 9px; margin-top: -2px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+input[type=radio]:checked::after { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #fff; }
+.panel label.check { display: flex; gap: 9px; align-items: center; margin: 6px 0; cursor: pointer; }
+.sub { margin: 4px 0 8px 27px; }
+
+kbd { display: inline-block; min-width: 1.9em; padding: 2px 8px 1px; border-radius: 7px; font: inherit; font-weight: 700; color: #fff; background: linear-gradient(180deg, #2b3050, #181b33);
+	border: 1px solid rgba(255, 255, 255, .22); border-bottom-width: 3px; }
+
+.drop { display: block; margin: 6px 0 4px 27px !important; padding: 12px; border: 1.5px dashed rgba(255, 255, 255, .35); border-radius: 10px; background: var(--glass);
+	text-align: center; cursor: pointer; font-size: .85rem !important; transition: border-color .16s, background .16s; }
+.drop:hover, .drop.over { border-color: var(--orange-hi); background: rgba(255, 122, 0, .15); }
+
+/* ==========================================================================
+   TERRENO DE JUEGO (ajustes): fichas con miniatura y selector de color liso
+   ========================================================================== */
+.seg.tiles button { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 6px 5px 8px; font-size: .78rem; line-height: 1.15; }
+.thumb { display: block; width: 100%; aspect-ratio: 16 / 10; border-radius: 7px; border: 1px solid rgba(255, 255, 255, .14); background: rgba(255, 255, 255, .05) center / cover no-repeat; }
+#courtSportSeg .thumb { background-color: #2c6b34; }                 /* base verde para ver las líneas antes de generarse la miniatura */
+.seg.tiles button.on .thumb { border-color: rgba(255, 255, 255, .8); }
+.swatches { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.sw { width: 28px; height: 28px; border-radius: 9px; background: var(--c); border: 2px solid rgba(255, 255, 255, .22); transition: transform .12s, border-color .15s, box-shadow .15s; }
+.sw:hover { transform: translateY(-2px); border-color: rgba(255, 255, 255, .7); }
+.sw.on { border-color: #fff; box-shadow: 0 0 0 2px var(--orange); }
+.swatches input[type=color] { width: 28px; height: 28px; padding: 2px; border: 2px solid rgba(255, 255, 255, .22); border-radius: 9px;
+	background: conic-gradient(from 0deg, #ff4d4d, #ffb84d, #f2ff4d, #4dff88, #4dc3ff, #9d4dff, #ff4dc8, #ff4d4d); }
+.swatches input[type=color]::-webkit-color-swatch { border-radius: 5px; }
+.swatches input[type=color].on { border-color: #fff; box-shadow: 0 0 0 2px var(--orange); }
+
+/* ==========================================================================
+   SCROLLBAR fina e integrada (cualquier contenedor desplazable)
+   ========================================================================== */
+* { scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, .2) transparent; }
+.panel:hover { scrollbar-color: rgba(255, 122, 0, .6) transparent; }       /* el thumb se vuelve naranja al pasar el ratón */
+@supports not (scrollbar-color: auto) {                                     /* navegadores antiguos (WebKit) */
+	::-webkit-scrollbar { width: 8px; height: 8px; background: transparent; }
+	::-webkit-scrollbar-track { background: transparent; margin: 14px 0; }
+	::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, .2); border-radius: 99px; }
+	.panel:hover::-webkit-scrollbar-thumb, ::-webkit-scrollbar-thumb:hover { background: rgba(255, 122, 0, .6); }
+	::-webkit-scrollbar-corner { background: transparent; }
+}
+
+@media (max-width: 700px) { .panel.side { right: 50%; transform: translate(50%, -50%); } }
+
+/* táctil y pantalla completa */
+canvas, #bg { touch-action: none; -webkit-touch-callout: none; }
+body.touch .only-pc, body:not(.touch) .only-touch { display: none; }
+#topbar { top: calc(10px + env(safe-area-inset-top, 0px)); left: calc(10px + env(safe-area-inset-left, 0px)); }
+#scores { top: calc(8px + env(safe-area-inset-top, 0px)); }
+@supports (height: 100dvh) { .panel { max-height: 94dvh; } }
+#rotate { display: none; position: fixed; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); left: 16px; right: 16px; z-index: 6; text-align: center; font-size: .9rem; pointer-events: none; }
+@media (orientation: portrait) { body.touch #topbar:not(.hidden) ~ #rotate { display: block; } }
+#escHold { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); z-index: 20; padding: 10px 18px; border-radius: 12px; background: rgba(var(--ink), .9); border: 1px solid var(--stroke); white-space: nowrap; }
+#escHold i { display: block; height: 4px; margin-top: 8px; background: var(--orange); transform-origin: left; animation: hold 1.5s linear forwards; }
+@keyframes hold { from { transform: scaleX(0); } to { transform: scaleX(1); } }

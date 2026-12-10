@@ -1,0 +1,22 @@
+{
+  "name": "last-standing",
+  "type": "module",
+  "private": true,
+  "version": "1.2.0",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "three": "0.180.0",
+    "@fontsource/nunito-sans": "^5.2.5",
+    "@fontsource/russo-one": "^5.2.5"
+  },
+  "devDependencies": {
+    "vite": "^7.2.0",
+    "vite-plugin-singlefile": "^2.3.0",
+    "prettier": "^3.6.2"
+  }
+}
